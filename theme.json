@@ -1,0 +1,90 @@
+{
+  "name": "Win98",
+  "author": "Colby",
+  "version": "v1.0",
+  "description": "Windows 98 retro theme for Steam Deck. Classic beveled borders, system gray, and pixel fonts.",
+  "target": "System-Wide",
+  "manifest_version": 8,
+  "inject": {
+    "shared.css": ["SP", "MainMenu", "QuickAccess", "notificationtoasts.*"]
+  },
+  "patches": {
+    "Title Bar Color": {
+      "default": "Classic Blue",
+      "type": "dropdown",
+      "values": {
+        "Classic Blue": {},
+        "Custom": {}
+      },
+      "components": [
+        {
+          "name": "Active Title Bar",
+          "type": "color-picker",
+          "on": "Custom",
+          "default": "#000080",
+          "css_variable": "win98-titlebar-active",
+          "tabs": ["SP", "MainMenu", "QuickAccess"]
+        },
+        {
+          "name": "Inactive Title Bar",
+          "type": "color-picker",
+          "on": "Custom",
+          "default": "#808080",
+          "css_variable": "win98-titlebar-inactive",
+          "tabs": ["SP", "MainMenu", "QuickAccess"]
+        }
+      ]
+    },
+    "Accent Color": {
+      "default": "Classic Blue",
+      "type": "dropdown",
+      "values": {
+        "Classic Blue": {},
+        "Teal": {
+          "colors/teal.css": ["SP", "MainMenu", "QuickAccess", "notificationtoasts.*"]
+        },
+        "Custom": {}
+      },
+      "components": [
+        {
+          "name": "Highlight Color",
+          "type": "color-picker",
+          "on": "Custom",
+          "default": "#000080",
+          "css_variable": "win98-highlight",
+          "tabs": ["SP", "MainMenu", "QuickAccess"]
+        }
+      ]
+    },
+    "Pixel Font": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "font.css": ["SP", "MainMenu", "QuickAccess", "notificationtoasts.*"]
+        },
+        "No": {}
+      }
+    },
+    "Start Menu Style": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "startmenu.css": ["SP", "MainMenu", "QuickAccess"]
+        },
+        "No": {}
+      }
+    },
+    "Classic Scrollbars": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "scrollbars.css": ["SP", "MainMenu", "QuickAccess"]
+        },
+        "No": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+/* Win98 Theme - Pixel Font Override */
+
+@font-face {
+  font-family: "W95FA";
+  src: url("/themes_custom/Win98/fonts/w95fa.woff2") format("woff2"),
+       url("/themes_custom/Win98/fonts/w95fa.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Apply pixel font globally */
+* {
+  font-family: "W95FA", "MS Sans Serif", Arial, sans-serif !important;
+  -webkit-font-smoothing: none !important;
+  font-smooth: never !important;
+}
+
+/* Slightly larger base size for readability on Deck screen */
+body {
+  font-size: 14px !important;
+}
+
+/* Title bars get bold treatment */
+.gamepadtabbedpage_TabHeaderRowWrapper_2Jobs,
+.quickaccessmenu_Title_34nl5,
+.header_Header_1E_SL {
+  font-weight: bold !important;
+  font-size: 14px !important;
+  letter-spacing: 0px !important;
+}
+
+/* Buttons */
+button.gamepaddialog_Button_1kn70.DialogButton {
+  font-size: 13px !important;
+}
+
+/* Tabs */
+.gamepadtabbedpage_Tab_3eEbS {
+  font-size: 13px !important;
+}

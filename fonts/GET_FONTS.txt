@@ -1,0 +1,15 @@
+Download one of these Win98-style fonts and place the files here:
+
+Option 1 (Recommended): W95FA by Alina Sava
+  - https://fontsarena.com/w95fa-by-alina-sava/
+  - Download the ZIP, extract w95fa.woff2 and w95fa.woff into this folder
+
+Option 2: MS W98 UI
+  - https://github.com/MARTYR-X-LTD/ms-w98-ui
+  - Grab the WOFF2 files from the releases
+
+The font.css file expects:
+  fonts/w95fa.woff2
+  fonts/w95fa.woff
+
+If using a different font, update the @font-face paths in font.css accordingly.

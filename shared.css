@@ -1,0 +1,360 @@
+/* Win98 Theme for Steam Deck - Core Styles */
+
+/* ============================================
+   CSS Custom Properties (Win98 Palette)
+   ============================================ */
+:root {
+  /* Surface colors */
+  --win98-surface: #c0c0c0;
+  --win98-surface-dark: #808080;
+  --win98-surface-light: #dfdfdf;
+  --win98-window-bg: #ffffff;
+
+  /* Border colors for 3D bevels */
+  --win98-border-light: #ffffff;
+  --win98-border-dark: #000000;
+  --win98-border-shadow: #808080;
+  --win98-border-face: #dfdfdf;
+
+  /* Title bar */
+  --win98-titlebar-active: #000080;
+  --win98-titlebar-active-end: #1084d0;
+  --win98-titlebar-inactive: #808080;
+  --win98-titlebar-inactive-end: #b5b5b5;
+  --win98-titlebar-text: #ffffff;
+
+  /* Text */
+  --win98-text: #000000;
+  --win98-text-disabled: #808080;
+  --win98-text-highlight: #ffffff;
+
+  /* Accent / selection */
+  --win98-highlight: #000080;
+  --win98-highlight-text: #ffffff;
+
+  /* Links */
+  --win98-link: #0000ff;
+  --win98-link-visited: #800080;
+
+  /* Box shadow shortcuts for 3D borders */
+  --win98-raised-outer: inset -1px -1px var(--win98-border-dark), inset 1px 1px var(--win98-border-light);
+  --win98-raised-inner: inset -2px -2px var(--win98-border-shadow), inset 2px 2px var(--win98-border-face);
+  --win98-sunken-outer: inset -1px -1px var(--win98-border-light), inset 1px 1px var(--win98-border-shadow);
+  --win98-sunken-inner: inset -2px -2px var(--win98-border-face), inset 2px 2px var(--win98-border-dark);
+}
+
+/* ============================================
+   Global Resets & Base Styles
+   ============================================ */
+
+/* Kill rounded corners everywhere */
+* {
+  border-radius: 0px !important;
+}
+
+/* System gray background on main panels */
+.basicappdetailssectionstyler_AppDetailsRoot_3fp5y,
+.gamepadui_BasicHome_3LYP1,
+.gamepadlibrary_GamepadLibrary_ZBBhe,
+.gamepadpage_GamepadPage_2FqpD,
+.quickaccessmenu_QuickAccessMenu_V0cr-,
+.mainmenu_Menu_23IDi,
+.downloads_DownloadsPage_1bq4x,
+.gamepadpagedsettings_PagedSettingDialog_ContentColumn_3JPle,
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn_2EZ3o {
+  background-color: var(--win98-surface) !important;
+}
+
+/* ============================================
+   Buttons — Classic Raised Style
+   ============================================ */
+button.gamepaddialog_Button_1kn70.DialogButton,
+.basiccontextmenu_contextMenuItem_3PqLg,
+.appdetailsplaysection_MenuButton_3qDWQ,
+.appactionbutton_ButtonChild_2AzIX,
+.partnereventshared_Button_3P0Tm,
+.downloads_Button_3oavR {
+  background-color: var(--win98-surface) !important;
+  color: var(--win98-text) !important;
+  box-shadow: var(--win98-raised-outer), var(--win98-raised-inner) !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  text-transform: none !important;
+  font-weight: normal !important;
+  transition: none !important;
+}
+
+/* Pressed / active button state */
+button.gamepaddialog_Button_1kn70.DialogButton:active,
+button.gamepaddialog_Button_1kn70.DialogButton.gpfocus {
+  box-shadow: var(--win98-sunken-outer), var(--win98-sunken-inner) !important;
+  padding: 5px 11px 3px 13px !important;
+}
+
+/* Play button — keep it prominent */
+.basicappdetailssectionstyler_AppActionButton_QsZdW.appactionbutton_PlayButtonContainer_1FnJ6 {
+  background-color: var(--win98-surface) !important;
+  box-shadow: var(--win98-raised-outer), var(--win98-raised-inner) !important;
+  border: none !important;
+}
+
+.basicappdetailssectionstyler_AppActionButton_QsZdW.appactionbutton_PlayButtonContainer_1FnJ6.gpfocus {
+  box-shadow: var(--win98-sunken-outer), var(--win98-sunken-inner) !important;
+  background-color: var(--win98-surface) !important;
+}
+
+/* ============================================
+   Title Bars / Headers — Blue Gradient
+   ============================================ */
+.gamepadtabbedpage_TabHeaderRowWrapper_2Jobs,
+.quickaccessmenu_Title_34nl5,
+.header_Header_1E_SL {
+  background: linear-gradient(
+    90deg,
+    var(--win98-titlebar-active) 0%,
+    var(--win98-titlebar-active-end) 100%
+  ) !important;
+  color: var(--win98-titlebar-text) !important;
+  font-weight: bold !important;
+  padding: 2px 4px !important;
+  box-shadow: none !important;
+}
+
+/* ============================================
+   Tabs — Folder Tab Style
+   ============================================ */
+.gamepadtabbedpage_Tab_3eEbS {
+  background-color: var(--win98-surface) !important;
+  color: var(--win98-text) !important;
+  box-shadow: inset 1px 1px var(--win98-border-light),
+              inset -1px 0px var(--win98-border-shadow) !important;
+  border-bottom: none !important;
+  margin-bottom: -1px !important;
+  padding: 4px 12px !important;
+  transition: none !important;
+}
+
+/* Active / selected tab — raised above content */
+.gamepadtabbedpage_Tab_3eEbS.gamepadtabbedpage_Selected_3Gp1b {
+  background-color: var(--win98-surface) !important;
+  color: var(--win98-text) !important;
+  box-shadow: inset 1px 1px var(--win98-border-light),
+              inset -1px 0px var(--win98-border-shadow),
+              0px 1px 0px var(--win98-surface) !important;
+  font-weight: bold !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Tab content area — sunken panel */
+.gamepadtabbedpage_TabContents_WDa0_ {
+  background-color: var(--win98-surface) !important;
+  box-shadow: var(--win98-sunken-outer) !important;
+  border: none !important;
+}
+
+/* ============================================
+   Panels & Cards — Sunken Content Areas
+   ============================================ */
+.appdetailssection_AppDetailsSectionContainer_31ptF,
+.appdetailssection_RightColumnSection_3KfxI {
+  background-color: var(--win98-surface) !important;
+  box-shadow: var(--win98-sunken-outer), var(--win98-sunken-inner) !important;
+  border: none !important;
+  padding: 8px !important;
+}
+
+/* Game portrait / capsule cards — raised panels */
+.appportrait_LibraryItemBox_WYgDg {
+  box-shadow: var(--win98-raised-outer), var(--win98-raised-inner) !important;
+  background-color: var(--win98-surface) !important;
+  transition: none !important;
+}
+
+.appportrait_LibraryItemBox_WYgDg.gpfocus {
+  box-shadow: var(--win98-sunken-outer), var(--win98-sunken-inner) !important;
+  outline: 1px dotted var(--win98-text) !important;
+  outline-offset: -4px !important;
+}
+
+/* ============================================
+   Input Fields — Sunken White
+   ============================================ */
+.gamepaddialog_Field_S-_La,
+.gamepadslider_EditableValue_2DXnl {
+  background-color: var(--win98-window-bg) !important;
+  color: var(--win98-text) !important;
+  box-shadow: var(--win98-sunken-outer), var(--win98-sunken-inner) !important;
+  border: none !important;
+}
+
+/* ============================================
+   Dialogs / Modals — Raised Window
+   ============================================ */
+.gamepaddialog_ModalPosition_30VHl > .gamepaddialog_GamepadDialogContent_3joNk {
+  background-color: var(--win98-surface) !important;
+  box-shadow: var(--win98-raised-outer), var(--win98-raised-inner) !important;
+  border: none !important;
+}
+
+/* ============================================
+   Context Menus
+   ============================================ */
+.basiccontextmenu_contextMenuContents_TBSbv {
+  background-color: var(--win98-surface) !important;
+  box-shadow: var(--win98-raised-outer), var(--win98-raised-inner) !important;
+  border: none !important;
+  padding: 2px !important;
+}
+
+.basiccontextmenu_contextMenuItem_3PqLg {
+  background-color: transparent !important;
+  color: var(--win98-text) !important;
+  box-shadow: none !important;
+  padding: 4px 24px !important;
+}
+
+.basiccontextmenu_contextMenuItem_3PqLg.gpfocus {
+  background-color: var(--win98-highlight) !important;
+  color: var(--win98-highlight-text) !important;
+  box-shadow: none !important;
+}
+
+.basiccontextmenu_ContextMenuSeparator_zVMb1 {
+  border-top: 1px solid var(--win98-border-shadow) !important;
+  border-bottom: 1px solid var(--win98-border-light) !important;
+  margin: 2px 0 !important;
+}
+
+/* ============================================
+   Quick Access Menu — Sidebar Panel
+   ============================================ */
+.quickaccessmenu_Menu_1gJzx::before {
+  background-color: var(--win98-surface) !important;
+}
+
+.quickaccessmenu_Tab_1S76C {
+  background-color: var(--win98-surface) !important;
+  color: var(--win98-text) !important;
+  box-shadow: var(--win98-raised-outer) !important;
+  transition: none !important;
+}
+
+.quickaccessmenu_Tab_1S76C.quickaccessmenu_Selected_2QHMu {
+  background-color: var(--win98-surface-light) !important;
+  box-shadow: var(--win98-sunken-outer) !important;
+}
+
+/* ============================================
+   Sliders — Flat Track Style
+   ============================================ */
+.gamepadslider_SliderTrack_Mq25N {
+  background-color: var(--win98-surface) !important;
+  box-shadow: var(--win98-sunken-outer), var(--win98-sunken-inner) !important;
+}
+
+/* ============================================
+   Notifications — Raised Toast
+   ============================================ */
+.notificationcontent_ShortTemplate_2w-Eq,
+.notificationcontent_PinnedTemplate_H_NPi,
+.notificationcontent_StandardTemplate_1B_uv {
+  background-color: var(--win98-surface) !important;
+  box-shadow: var(--win98-raised-outer), var(--win98-raised-inner) !important;
+  border: none !important;
+  color: var(--win98-text) !important;
+}
+
+/* ============================================
+   Downloads Page
+   ============================================ */
+.downloads_SectionItem_1VNuY {
+  background-color: var(--win98-surface) !important;
+  box-shadow: var(--win98-sunken-outer) !important;
+}
+
+.downloads_Active_IbePL {
+  background-color: var(--win98-highlight) !important;
+  color: var(--win98-highlight-text) !important;
+}
+
+/* ============================================
+   Home Page Adjustments
+   ============================================ */
+
+/* Kill background gradients and glows */
+.gamepadhomerecentgames_RecentGamesBackgroundFadeGradient_1ksIq {
+  background: none !important;
+}
+
+.basicgamecarousel_CarouselCapsuleBackgroundGlow_1H3Kf,
+.appgrid_LibraryImageBackgroundGlow_6zcMs {
+  display: none !important;
+}
+
+/* Carousel items — raised panels */
+.basicgamecarousel_BasicGameCarouselItem_3YYQ9 {
+  box-shadow: var(--win98-raised-outer), var(--win98-raised-inner) !important;
+  background-color: var(--win98-surface) !important;
+}
+
+.basicgamecarousel_BasicGameCarouselItem_3YYQ9.gpfocus {
+  box-shadow: var(--win98-sunken-outer), var(--win98-sunken-inner) !important;
+  outline: 1px dotted var(--win98-text) !important;
+  outline-offset: -4px !important;
+}
+
+/* ============================================
+   Focus States — Dotted Outline (Win98 Style)
+   ============================================ */
+.gpfocus {
+  outline: 1px dotted var(--win98-text) !important;
+  outline-offset: -2px !important;
+}
+
+/* ============================================
+   Settings Pages
+   ============================================ */
+.gamepadpage_GamepadPage_2FqpD.gamepadpage_DialogBackground_2msTK {
+  background-color: var(--win98-surface) !important;
+}
+
+/* ============================================
+   Friends & Chat
+   ============================================ */
+.GamepadMode.friendlist {
+  background-color: var(--win98-surface) !important;
+}
+
+.GamepadMode.friendlist .FriendsListSteamDeckTopSection {
+  background: linear-gradient(
+    90deg,
+    var(--win98-titlebar-active) 0%,
+    var(--win98-titlebar-active-end) 100%
+  ) !important;
+  color: var(--win98-titlebar-text) !important;
+}
+
+/* ============================================
+   Lock Screen
+   ============================================ */
+.lockscreen_Container_3rFFU {
+  background-color: var(--win98-highlight) !important;
+}
+
+/* ============================================
+   Achievements
+   ============================================ */
+.achievementslist_AchievementListItemBase_2Kmn7 {
+  background-color: var(--win98-surface) !important;
+  box-shadow: var(--win98-raised-outer) !important;
+  margin-bottom: 2px !important;
+}
+
+/* ============================================
+   Kill Gradients, Blur, and Transparency
+   ============================================ */
+.gamepadui_TransparentBackground_3vBmc {
+  background-color: var(--win98-surface) !important;
+  opacity: 1 !important;
+}

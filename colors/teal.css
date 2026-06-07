@@ -1,0 +1,8 @@
+/* Win98 Theme - Teal Accent Variant */
+/* Inspired by Windows 95/98 default teal desktop color */
+
+:root {
+  --win98-titlebar-active: #008080 !important;
+  --win98-titlebar-active-end: #00b0b0 !important;
+  --win98-highlight: #008080 !important;
+}

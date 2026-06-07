@@ -1,0 +1,69 @@
+/* Win98 Theme - Classic Scrollbars */
+
+/* Scrollbar track */
+::-webkit-scrollbar {
+  width: 16px !important;
+  height: 16px !important;
+  background-color: var(--win98-surface) !important;
+}
+
+/* Scrollbar track area — checkered/tiled pattern */
+::-webkit-scrollbar-track {
+  background-color: var(--win98-surface) !important;
+  background-image:
+    linear-gradient(45deg, #b0b0b0 25%, transparent 25%),
+    linear-gradient(-45deg, #b0b0b0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #b0b0b0 75%),
+    linear-gradient(-45deg, transparent 75%, #b0b0b0 75%) !important;
+  background-size: 2px 2px !important;
+  background-position: 0 0, 0 1px, 1px -1px, -1px 0px !important;
+}
+
+/* Scrollbar thumb — raised button */
+::-webkit-scrollbar-thumb {
+  background-color: var(--win98-surface) !important;
+  box-shadow: inset -1px -1px var(--win98-border-dark),
+              inset 1px 1px var(--win98-border-light),
+              inset -2px -2px var(--win98-border-shadow),
+              inset 2px 2px var(--win98-border-face) !important;
+  border: none !important;
+  min-height: 16px !important;
+}
+
+::-webkit-scrollbar-thumb:active {
+  box-shadow: inset -1px -1px var(--win98-border-light),
+              inset 1px 1px var(--win98-border-shadow),
+              inset -2px -2px var(--win98-border-face),
+              inset 2px 2px var(--win98-border-dark) !important;
+}
+
+/* Scrollbar arrow buttons */
+::-webkit-scrollbar-button {
+  background-color: var(--win98-surface) !important;
+  box-shadow: inset -1px -1px var(--win98-border-dark),
+              inset 1px 1px var(--win98-border-light),
+              inset -2px -2px var(--win98-border-shadow),
+              inset 2px 2px var(--win98-border-face) !important;
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+::-webkit-scrollbar-button:active {
+  box-shadow: inset -1px -1px var(--win98-border-light),
+              inset 1px 1px var(--win98-border-shadow),
+              inset -2px -2px var(--win98-border-face),
+              inset 2px 2px var(--win98-border-dark) !important;
+}
+
+/* Corner where scrollbars meet */
+::-webkit-scrollbar-corner {
+  background-color: var(--win98-surface) !important;
+}
+
+/* Steam's custom scroll panels */
+.scrollpanel_ScrollPanel_1CXdi,
+.scrollpanel_ScrollY_313lB {
+  scrollbar-width: auto !important;
+  scrollbar-color: var(--win98-surface) var(--win98-surface) !important;
+}
